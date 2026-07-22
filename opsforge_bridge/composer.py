@@ -52,3 +52,15 @@ class ComposerRunner:
             stderr=stderr.decode(errors="replace"),
             command=command,
         )
+
+    @property
+    def binary(self) -> str:
+        return self.executable
+
+    async def run_command(self, command: list[str]) -> ExecutionResult:
+        process = await asyncio.create_subprocess_exec(*command, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE)
+        try:
+            stdout, stderr = await asyncio.wait_for(process.communicate(), self.timeout)
+        except TimeoutError:
+            process.kill(); await process.wait(); raise
+        return ExecutionResult(process.returncode or 0, stdout.decode(errors="replace"), stderr.decode(errors="replace"), command)

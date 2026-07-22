@@ -1,45 +1,5 @@
-# OpsForge Integration Pack
+# OpsForge v2 Advanced Feature Pack
 
-OpsForge combines:
+Drop-in upgrade pack for the OpsForge monorepo combining glabflow and Debian Composer.
 
-- **glabflow**: async GitLab automation, GraphQL/REST operations and compliance.
-- **Debian Composer**: declarative Debian/Ubuntu workstation and server composition.
-
-This pack adds the missing orchestration layer without copying either upstream codebase.
-
-## Target monorepo
-
-```text
-opsforge/
-├── services/glabflow/          # cloned glabflow repository
-├── services/debian-composer/   # cloned Debian Composer repository
-├── opsforge_bridge/            # this pack
-├── config/
-├── docs/
-├── tests/
-└── docker-compose.yml
-```
-
-## Windows PowerShell setup
-
-Clone both repositories first, then extract this ZIP beside them and run:
-
-```powershell
-Set-ExecutionPolicy -Scope Process Bypass
-.\scripts\create-monorepo.ps1 `
-  -GlabflowPath "C:\Users\v-chkarthik\glabflow" `
-  -ComposerPath "C:\Users\v-chkarthik\debian-composer"
-```
-
-Then:
-
-```powershell
-cd .\opsforge
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -e .[dev]
-pytest
-python -m opsforge_bridge.cli doctor
-```
-
-See `docs/ARCHITECTURE.md` and `docs/FEATURE-GAP.md`.
+Read `docs/V2-FEATURES.md` and `docs/INTEGRATION-V2.md` first. This package contains source code, tests, configuration examples, OPA policy, Docker services and a dashboard starter. It intentionally does not include private keys, tokens or production certificates.

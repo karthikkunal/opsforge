@@ -29,3 +29,17 @@ class GlabflowAdapter:
         payload = data if isinstance(data, bytes) else bytes(data)
         destination.write_bytes(payload)
         return destination
+
+    async def get_merge_request(self, project_id: str, mr_iid: int) -> dict[str, Any]:
+        return await self.client.merge_requests.get(project_id=project_id, merge_request_iid=mr_iid)
+
+    async def get_merge_request_approvals(self, project_id: str, mr_iid: int) -> dict[str, Any]:
+        return await self.client.merge_requests.approvals(project_id=project_id, merge_request_iid=mr_iid)
+
+    async def create_deployment(self, project_id: str, environment: str, sha: str, ref: str, status: str) -> dict[str, Any]:
+        return await self.client.deployments.create(project_id=project_id, environment=environment, sha=sha, ref=ref, status=status)
+
+    async def update_deployment(self, project_id: str, deployment_id: int, status: str) -> dict[str, Any]:
+        return await self.client.deployments.update(project_id=project_id, deployment_id=deployment_id, status=status)
+
+GitLabAdapter = GlabflowAdapter

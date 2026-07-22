@@ -1,0 +1,1 @@
+{"roles":{"viewer":["fleet:read","job:read"],"operator":["fleet:read","job:read","deploy:create"],"approver":["proposal:approve","production:approve"],"admin":["*"]}}

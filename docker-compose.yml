@@ -1,8 +1,27 @@
 services:
-  opsforge:
+  api:
     build: .
-    command: ["python", "-m", "opsforge_bridge.cli", "doctor"]
-    volumes:
-      - ./data:/data
-      - ./services/debian-composer:/workspace/debian-composer:ro
-      - ./services/glabflow:/workspace/glabflow:ro
+    command: uvicorn opsforge_bridge.api:app --host 0.0.0.0 --port 8080
+    ports: ["8080:8080"]
+    environment:
+      OPSFORGE_DB: /data/opsforge.db
+    volumes: ["opsforge-data:/data"]
+    depends_on: [redis, opa]
+  redis:
+    image: redis:7-alpine
+  nats:
+    image: nats:2-alpine
+    command: ["-js"]
+    ports: ["4222:4222"]
+  opa:
+    image: openpolicyagent/opa:latest-static
+    command: ["run","--server","/policies"]
+    volumes: ["./policies:/policies:ro"]
+    ports: ["8181:8181"]
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["ai"]
+    volumes: ["ollama:/root/.ollama"]
+volumes:
+  opsforge-data:
+  ollama:
