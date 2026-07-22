@@ -1,0 +1,17 @@
+{
+  "gitlab": {
+    "url": "https://gitlab.example.com",
+    "profile": "default",
+    "webhook_secret_env": "OPSFORGE_GITLAB_WEBHOOK_SECRET"
+  },
+  "composer": {
+    "executable": "debian-composer",
+    "default_dry_run": true,
+    "timeout_seconds": 1800
+  },
+  "policy": {
+    "protected_environments": ["production"],
+    "require_signed_recipes": true,
+    "allowed_recipe_roots": ["recipes/"]
+  }
+}

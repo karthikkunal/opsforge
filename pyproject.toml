@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "opsforge-bridge"
+version = "0.1.0"
+description = "Secure orchestration bridge between glabflow and Debian Composer"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-asyncio>=0.24"]
+
+[project.scripts]
+opsforge = "opsforge_bridge.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["opsforge_bridge*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"

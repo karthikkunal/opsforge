@@ -1,0 +1,8 @@
+services:
+  opsforge:
+    build: .
+    command: ["python", "-m", "opsforge_bridge.cli", "doctor"]
+    volumes:
+      - ./data:/data
+      - ./services/debian-composer:/workspace/debian-composer:ro
+      - ./services/glabflow:/workspace/glabflow:ro

@@ -1,0 +1,2 @@
+[console_scripts]
+opsforge = opsforge_bridge.cli:main
